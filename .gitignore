@@ -3,3 +3,7 @@ google_credentials.json
 __pycache__/
 *.pyc
 discord.log
+discord.log.*
+drive_client.json
+drive_watcher.json
+client_secret*.json
