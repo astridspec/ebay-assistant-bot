@@ -110,6 +110,7 @@ def save_ids(sheet, sku, ids):
 async def restore_listings(sheet, headers, bot, board_id, review_id, payment_id,
                            done_view, review_view, payment_view):
     records = await asyncio.to_thread(read_rows, sheet, headers)
+    print(f"Read {len(records)} tracker records. Checking Discord messages.", flush=True)
     board = bot.get_channel(board_id)
     if board is None:
         raise RuntimeError("Listing board unavailable; cannot recover listings.")

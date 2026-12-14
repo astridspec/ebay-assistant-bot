@@ -268,6 +268,7 @@ async def on_ready():
     async with recovery_lock:
         if listings_ready.is_set():
             return
+        print("Discord connected. Starting listing recovery.", flush=True)
         storage, claims, sku_counter = await restore_listings(
             worksheet, EXPECTED_HEADERS, bot, LISTING_BOARD_CHANNEL_ID,
             REVIEW_CHANNEL_ID, PAYMENT_CHANNEL_ID, CompleteListingView,
@@ -276,7 +277,9 @@ async def on_ready():
         listing_storage.update(storage)
         user_claims.update(claims)
         if payroll:
+            print("Listing recovery finished. Starting payroll.", flush=True)
             await payroll.start()
+            print("Payroll initialized.", flush=True)
         listings_ready.set()
         if os.getenv("DRIVE_WATCHER_ENABLED", "").lower() == "true":
             watcher_task = asyncio.create_task(drive_watcher.watch(bot, worksheet, publish_listing))
