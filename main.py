@@ -48,7 +48,7 @@ bot = commands.Bot(command_prefix='!', intents=intents)
 
 GOOGLE_CREDENTIALS_FILE = "google_credentials.json"
 GOOGLE_SHEET_ID = "1_EKLhJhmbGvmPYbhPHsd9b6HjMendAV8w5pVVrurr_E"
-GOOGLE_WORKSHEET_NAME = "Listings"
+GOOGLE_WORKSHEET_NAME = os.getenv("GOOGLE_WORKSHEET_NAME", "2026")
 
 GOOGLE_SCOPES = [
     "https://www.googleapis.com/auth/spreadsheets",

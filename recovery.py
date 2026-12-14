@@ -16,7 +16,7 @@ logger = logging.getLogger("discord.listings")
 
 def read_rows(sheet, headers):
     rows = sheet.get_all_values(range_name="A:N", value_render_option="FORMULA")
-    if not rows or rows[0][:8] != headers:
+    if not rows or [" ".join(title.split()) for title in rows[0][:8]] != headers:
         raise ValueError("Expected Listings headers in A:H. Recovery stopped.")
     if rows[0][8:14] != ID_HEADERS:
         if any(any(row[8:14]) for row in rows):
